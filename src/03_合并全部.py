@@ -18,7 +18,26 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).parent.parent / 'data' / 'ghcn'
+OUT = Path(__file__).parent.parent / 'data' / 'all_raw.csv'
 csv_files = sorted(p for p in HERE.iterdir() if p.suffix == '.csv')
 tables = [pd.read_csv(f) for f in csv_files]
 big = pd.concat(tables, ignore_index=True)
+length = len(csv_files)
+total = sum(df.shape[0] for df in tables)
 
+print(f'{length} 个文件行数之和: {total}')
+print(f'合并后行数:      {big.shape[0]}')
+print(f'列数:            {big.shape[1]}')
+
+before = big.shape[0]
+big.to_csv(OUT, index=False, encoding="utf-8-sig")
+check = pd.read_csv(OUT)
+after = check.shape[0]
+
+print(f'保存前文件行数：{before}')
+print(f'保存后文件行数：{after}')
+
+if before == after:
+    print('行数一致，落盘验证通过！')
+else:
+    print('行数不一致！')
