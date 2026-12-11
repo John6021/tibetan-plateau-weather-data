@@ -29,6 +29,9 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).parent.parent / 'data' / 'ghcn'
+
+# // HERE.iterdir()的iter(迭代)、dir(directory目录），
+# // 也就是把目录下的东西一个个列出来，注意只列一层。suffix(后缀)
 csv_files = sorted(p for p in HERE.iterdir() if p.suffix == '.csv')
 length = len(csv_files)
 
@@ -53,6 +56,7 @@ while True:
 file = csv_files[num - 1]
 print(f'正在看：{file.name}\n')
 
+# // pd.read_csv()是一种专门读csv文件的函数，形式是Dataframe，类似二维表格
 df = pd.read_csv(file)
 
 print(f'行数：{df.shape[0]}    列数：{df.shape[1]}\n')
