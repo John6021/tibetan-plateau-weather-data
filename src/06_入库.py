@@ -24,10 +24,17 @@ conn = sqlite3.connect(str(OUT))
 # // if_exists='replace' 就是如果存在该文件，就替换掉
 df.to_sql('observations', conn, if_exists='replace', index=False)
 
+# // 从observations这张表中数一共有多少行，结果记作n
 print(pd.read_sql('SELECT COUNT(*) AS n FROM observations', conn))
 print()
+
+# // observations这张表的前五行，所有列都要
 print(pd.read_sql('SELECT * FROM observations LIMIT 5', conn))
 print()
+
+# // 按站点STATION分组，每组数一下有多少行，结果记作”条数“，按照条数从大到小排序。DESC(descending下降的、降序)
 print(pd.read_sql('SELECT STATION, COUNT(*) AS 条数 FROM observations GROUP BY STATION ORDER BY 条数 DESC', conn))
 print()
+
+# // 从observations这个表中，取DATE这一列的最小值和最大值
 print(pd.read_sql('SELECT MIN(DATE) AS 最早, MAX(DATE) AS 最晚 FROM observations', conn))
