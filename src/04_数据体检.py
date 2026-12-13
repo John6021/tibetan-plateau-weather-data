@@ -37,7 +37,8 @@ import pandas as pd
 
 csv_file = Path(__file__).parent.parent / 'data' / 'all_raw.csv'
 df = pd.read_csv(csv_file)
-print(f'行数: {df.shape[0]}    列数: {df.shape[1]}\n')
+print(f'行数: {df.shape[0]}    列数: {df.shape[1]}')
+print()
 print('=== 各列空值 ===')
 print(df.isna().sum())
 
@@ -46,7 +47,8 @@ max_date = df['DATE'].max()
 
 print()
 print('=== 时间范围 ===')
-print(f'{min_date}  ~  {max_date}\n')
+print(f'{min_date}  ~  {max_date}')
+print()
 print('=== 站点数 ===')
 print(df['STATION'].nunique())
 print()

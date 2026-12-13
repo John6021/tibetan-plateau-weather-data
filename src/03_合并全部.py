@@ -30,7 +30,10 @@ print(f'合并后行数:      {big.shape[0]}')
 print(f'列数:            {big.shape[1]}')
 
 before = big.shape[0]
-big.to_csv(OUT, index=False, encoding="utf-8-sig")
+
+# // index(索引) index=False就是不写入行索引(0,1,2...)，与原始格式一致
+# // encoding='utf-8-sig'是指用带BOM(开头多三个不可见字节)的UTF-8编码，防止乱码
+big.to_csv(OUT, index=False, encoding='utf-8-sig')
 check = pd.read_csv(OUT)
 after = check.shape[0]
 
