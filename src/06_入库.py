@@ -24,6 +24,7 @@ conn = sqlite3.connect(str(OUT))
 # // if_exists='replace' 就是如果存在该文件，就替换掉
 df.to_sql('observations', conn, if_exists='replace', index=False)
 
+# // observations是程序运行时才创建的，所有静态检查会报错，不用管
 # // 从observations这张表中数一共有多少行，结果记作n
 print(pd.read_sql('SELECT COUNT(*) AS n FROM observations', conn))
 print()
